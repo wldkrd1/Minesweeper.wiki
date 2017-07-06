@@ -18,6 +18,27 @@ namespace Minesweeper
         Queue<Tuple<int, int>> _toCheck;
         public static Board CreateBoard()
         {
+            var n = GetN();
+            long numBombs = GetNumBombs(n);
+            return new Board(n, numBombs);
+        }
+
+        private static long GetNumBombs(int n)
+        {
+            Int64 numBombs = 0;
+            while (numBombs < 1 || numBombs > n * n)
+            {
+                Console.Write("How many bombs to hide? ");
+                var input = Console.ReadLine();
+                if (!Int64.TryParse(input, out numBombs) || numBombs < 1 || numBombs > n * n)
+                    Console.WriteLine($"Number of bombs must be between 1 and {n * n}!");
+            }
+
+            return numBombs;
+        }
+
+        private static int GetN()
+        {
             int n = 0;
             while (n < 1 || n > 1000)
             {
@@ -27,15 +48,7 @@ namespace Minesweeper
                 if (!Int32.TryParse(input, out n) || n < 1 || n > 1000)
                     Console.WriteLine("N must be between 1 and 1000!");
             }
-            Int64 numBombs = 0;
-            while (numBombs < 1 || numBombs > n*n)
-            {
-                Console.Write("How many bombs to hide? ");
-                var input = Console.ReadLine();
-                if (!Int64.TryParse(input, out numBombs) || numBombs < 1 || numBombs > n*n)
-                    Console.WriteLine($"Number of bombs must be between 1 and {n*n}!");
-            }
-            return new Board(n, numBombs);
+            return n;
         }
         public Board(int SizeOfBoard, Int64 NumBombsToHide)
         {
