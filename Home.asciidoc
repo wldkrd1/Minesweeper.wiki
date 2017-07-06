@@ -8,7 +8,7 @@ using System.Collections.Generic;
 
 namespace Minesweeper
 {
-    public class Board
+    class Board
     {
         bool _hasLost = false;
         List<Tuple<int, int>> _bombLocations;
@@ -275,7 +275,7 @@ namespace Minesweeper
 ----
 namespace Minesweeper
 {
-    internal class Cell
+    class Cell
     {
         public DisplayState State { get; set; }
         public bool HasBomb { get; set; }
@@ -294,7 +294,7 @@ namespace Minesweeper
             return base.ToString();
         }
     }
-    public enum DisplayState
+    enum DisplayState
     {
         Hidden,
         Flagged,
